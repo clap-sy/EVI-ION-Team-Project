@@ -17,6 +17,7 @@
 ```text
 .
 ├── app.py
+├── chatbot.py
 ├── db.py
 ├── init_db.py
 ├── requirements.txt
@@ -29,6 +30,7 @@
 │   ├── nav.html
 │   ├── board.html
 │   ├── post_detail.html
+│   ├── chat.html
 │   └── mypage.html
 ├── static/
 └── docs/
@@ -41,11 +43,17 @@
 
 - `main`: README, SPEC, requirements, 공통 설정 파일 및 문서
 - `vulnerable`: 취약점이 포함된 웹사이트 코드
-- `patched`: 4주차에 `vulnerable`에서 분기하는 패치 버전
+- `patched`: `vulnerable`에서 분기한 패치 버전으로, 패치 후 재진단에 사용
 
 ## 실행 방법
 
-저장소를 클론한 뒤 프로젝트 폴더에서 git switch vulnerable을 실행합니다. 아래 가상환경 생성과 DB 초기화는 처음 실행할 때 한 번만 진행합니다.
+저장소를 클론한 뒤 프로젝트 폴더에서 실행할 버전을 선택합니다.
+
+- 취약 버전을 실행하려면 `git switch vulnerable`을 입력합니다.
+- 패치 버전을 실행하거나 재진단하려면 `git switch patched`를 입력합니다.
+
+브랜치를 선택한 뒤 아래에서 운영체제에 맞는 명령을 실행합니다.
+가상환경 생성과 DB 초기화는 최초 설정 시 한 번만 진행합니다.
 
 프로젝트 루트 폴더에서 아래 명령을 실행합니다.
 

@@ -136,9 +136,9 @@ Flask 경로 변수는 `<int:post_id>`, `<int:user_id>` 형식으로 작성합�
   `/login`으로 이동시키고
   “로그인이 필요한 작업입니다.” 메시지를 표시합니다.
 - 로그아웃 시 세션을 비우고 `/login`으로 이동합니다.
-- 취약 버전의 마이페이지는 로그인 여부만 확인하며,
-  세션 사용자 ID와 URL의 사용자 ID가 같은지 검사하지 않습니다(VULN-3).
-- `db.py`의 `get_user_info()`는 세션 확인 없이 요청된 사용자 정보를 반환합니다.
+- `vulnerable`의 마이페이지는 로그인 여부만 확인하며, 세션의 사용자 ID와 URL의 사용자 ID를 비교하지 않습니다(VULN-3).
+- `patched`의 마이페이지는 세션의 사용자 ID와 URL의 사용자 ID를 비교합니다. 두 값이 다르면 사용자 정보를 조회하기 전에 `403 Forbidden`을 반환합니다.
+- `db.py`의 `get_user_info(user_id)`는 사용자 정보를 조회하는 함수입니다. `patched`에서는 이 함수를 호출하는 쪽에서 접근 권한을 확인합니다.
 
 ## 8. 챗봇 담당자에게 제공할 함수
 
@@ -201,7 +201,7 @@ session["is_admin"]
 
 - `main`: README, SPEC, requirements, `.gitattributes`, `docs/` 등 공통 파일
 - `vulnerable`: 취약점이 포함된 구현 코드
-- `patched`: 4주차에 `vulnerable`에서 분기
+- `patched`: `vulnerable`에서 분기한 패치 버전으로, 패치 적용 및 재진단에 사용
 - `.gitignore`에는 `venv/`와 `app.db`를 포함
 - `.gitattributes` 내용:
 
