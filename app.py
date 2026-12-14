@@ -35,12 +35,12 @@ def login():
     try:
         conn.row_factory = sqlite3.Row
 
-        # VULN-1: 사용자 입력을 SQL 문자열에 직접 연결
+        # VULN-1 패치: 아이디와 비밀번호를 SQL 문과 분리해 전달
         query = (
             "SELECT id, username, is_admin FROM users "
-            f"WHERE username = '{username}' AND password = '{password}'"
+            "WHERE username = ? AND password = ?"
         )
-        user = conn.execute(query).fetchone()
+        user = conn.execute(query, (username, password)).fetchone()
     finally:
         conn.close()
 
