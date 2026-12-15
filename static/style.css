@@ -1,94 +1,105 @@
-/* ===== EVISION demo 스타일 (발표용) ===== */
+/* ===== EVISION demo — Toss 스타일 ===== */
 :root{
-  --bg:#f3f5fb;           /* 아주 연한 블루그레이 배경 */
+  --bg:#f9fafb;          /* 아주 연한 회색 배경 */
   --card:#ffffff;
-  --ink:#232838;          /* 본문 진한 남회색 (가독성) */
-  --muted:#8b91a5;
-  --line:#e8ebf3;
-  --brand:#5b6cf0;        /* 메인 인디고 */
-  --brand-d:#4453c9;
-  --brand-soft:#eef0fe;   /* 연한 인디고 */
-  --accent:#22b8a6;       /* 포인트 민트 */
+  --ink:#191f28;         /* 토스 진한 글씨 */
+  --sub:#4e5968;         /* 보조 글씨 */
+  --muted:#8b95a1;       /* 흐린 글씨 */
+  --line:#f2f4f6;        /* 구분선 */
+  --blue:#3182f6;        /* 토스 블루 */
+  --blue-d:#1b64da;
+  --blue-soft:#e8f3ff;   /* 연한 블루 */
 }
 *{ box-sizing:border-box; }
 body{
   margin:0; background:var(--bg); color:var(--ink);
-  font-family:"맑은 고딕","Malgun Gothic",system-ui,-apple-system,sans-serif;
-  line-height:1.65; letter-spacing:-0.1px;
+  font-family:"Pretendard","Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",system-ui,sans-serif;
+  line-height:1.6; letter-spacing:-0.3px;
+  -webkit-font-smoothing:antialiased;
 }
 
-/* 상단 메뉴바 — 인디고 그라데이션 */
+/* 상단 메뉴바 — 깔끔한 흰색 */
 nav{
-  background:linear-gradient(90deg,#5b6cf0,#7a6cf0);
-  padding:15px 30px; display:flex; align-items:center; gap:22px;
-  box-shadow:0 2px 10px rgba(91,108,240,.25);
+  background:#fff; padding:16px 28px; display:flex; align-items:center; gap:24px;
+  border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10;
 }
-nav a{ color:#fff; text-decoration:none; font-weight:600; font-size:15px; opacity:.92; }
-nav a:hover{ opacity:1; }
-nav span{ color:rgba(255,255,255,.85); margin-left:auto; font-size:14px; }
+nav a{ color:var(--sub); text-decoration:none; font-weight:600; font-size:15px; }
+nav a:hover{ color:var(--blue); }
+nav span{ color:var(--muted); margin-left:auto; font-size:14px; font-weight:500; }
 hr{ display:none; }
 
 /* 본문 컨테이너 */
-.container{ max-width:720px; margin:34px auto; padding:0 20px; }
-h1{ font-size:25px; font-weight:700; color:var(--ink); margin:0 0 22px; }
-h2{ font-size:18px; font-weight:700; color:var(--brand-d); margin:28px 0 12px; }
+.container{ max-width:680px; margin:40px auto; padding:0 20px; }
+h1{ font-size:27px; font-weight:800; color:var(--ink); margin:0 0 26px; letter-spacing:-0.6px; }
+h2{ font-size:19px; font-weight:700; color:var(--ink); margin:32px 0 14px; letter-spacing:-0.4px; }
 
 /* 카드 */
 .card{
-  background:var(--card); border:1px solid var(--line); border-radius:16px;
-  padding:24px 26px; margin-bottom:18px; box-shadow:0 4px 16px rgba(35,40,56,.06);
+  background:var(--card); border-radius:20px; padding:28px;
+  margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.03);
 }
 
-/* 폼 */
+/* 폼 — 토스 입력창(연회색 배경, 테두리 없음) */
 .field{ margin-bottom:16px; }
-label{ display:block; font-size:13.5px; font-weight:600; color:var(--muted); margin-bottom:6px; }
+label{ display:block; font-size:14px; font-weight:600; color:var(--sub); margin-bottom:8px; }
 input[type=text],input[type=password],textarea{
-  width:100%; padding:12px 14px; border:1.5px solid var(--line); border-radius:10px;
-  font-size:15px; font-family:inherit; background:#fcfcfe; color:var(--ink);
-  transition:border-color .15s, box-shadow .15s;
+  width:100%; padding:15px 16px; border:none; border-radius:14px;
+  font-size:16px; font-family:inherit; background:var(--line); color:var(--ink);
+  transition:background .15s, box-shadow .15s;
 }
+input::placeholder,textarea::placeholder{ color:var(--muted); }
 input:focus,textarea:focus{
-  outline:none; border-color:var(--brand); box-shadow:0 0 0 4px var(--brand-soft); background:#fff;
+  outline:none; background:#fff; box-shadow:0 0 0 2px var(--blue) inset;
 }
-textarea{ min-height:100px; resize:vertical; }
+textarea{ min-height:110px; resize:vertical; }
 button{
-  padding:12px 24px; border:none; border-radius:10px; background:var(--brand);
-  color:#fff; font-size:15px; font-weight:700; cursor:pointer;
-  box-shadow:0 3px 10px rgba(91,108,240,.3); transition:background .15s, transform .05s;
+  width:100%; padding:16px; border:none; border-radius:14px; background:var(--blue);
+  color:#fff; font-size:16px; font-weight:700; cursor:pointer; margin-top:4px;
+  transition:background .15s, transform .05s;
 }
-button:hover{ background:var(--brand-d); }
-button:active{ transform:translateY(1px); }
+button:hover{ background:var(--blue-d); }
+button:active{ transform:scale(.99); }
 
-/* 게시판 목록 */
-ul{ list-style:none; padding:0; margin:0 0 10px; }
-ul li{
-  padding:16px 18px; border:1px solid var(--line); border-radius:12px;
-  margin-bottom:11px; background:#fff; box-shadow:0 2px 8px rgba(35,40,56,.04);
-  transition:transform .08s, box-shadow .15s;
+/* 게시판 목록 — 하나의 카드 안에 줄 구분 (토스 리스트) */
+ul{
+  list-style:none; padding:0; margin:0 0 14px;
+  background:#fff; border-radius:20px; overflow:hidden;
+  box-shadow:0 1px 4px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.03);
 }
-ul li:hover{ transform:translateY(-1px); box-shadow:0 5px 16px rgba(91,108,240,.12); }
-ul li a{ color:var(--ink); text-decoration:none; font-weight:600; font-size:15.5px; }
-ul li a:hover{ color:var(--brand); }
+ul li{ border-bottom:1px solid var(--line); }
+ul li:last-child{ border-bottom:none; }
+ul li a{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:19px 24px; color:var(--ink); text-decoration:none;
+  font-size:16.5px; font-weight:600; transition:background .12s;
+}
+ul li a::after{ content:"›"; color:var(--muted); font-size:22px; font-weight:400; }
+ul li a:hover{ background:var(--bg); }
+ul li:only-child a, ul li a:not([href]){ color:var(--muted); font-weight:500; }
 
 /* 마이페이지 정보 */
-.info p{ margin:10px 0; font-size:15px; }
-.info b{ display:inline-block; width:92px; color:var(--muted); font-weight:600; }
+.info p{
+  display:flex; margin:0; padding:16px 0; border-bottom:1px solid var(--line);
+  font-size:16px; color:var(--ink);
+}
+.info p:last-child{ border-bottom:none; }
+.info b{ width:104px; color:var(--muted); font-weight:500; }
 
 /* 챗봇 */
 .chat-form{ display:flex; gap:10px; margin-bottom:4px; }
 .chat-form input{ flex:1; }
-.chat-log{ display:flex; flex-direction:column; gap:12px; margin-top:18px; }
+.chat-form button{ width:auto; padding:15px 22px; margin-top:0; white-space:nowrap; }
+.chat-log{ display:flex; flex-direction:column; gap:10px; margin-top:20px; }
 .chat-row{ display:flex; }
 .chat-row.user{ justify-content:flex-end; }
 .chat-row.bot{ justify-content:flex-start; }
 .bubble{
-  max-width:76%; padding:12px 17px; border-radius:18px; font-size:15px; line-height:1.55;
-  box-shadow:0 2px 6px rgba(35,40,56,.06);
+  max-width:76%; padding:13px 17px; border-radius:20px; font-size:15.5px; line-height:1.5;
 }
-.chat-row.user .bubble{ background:var(--brand); color:#fff; border-bottom-right-radius:5px; }
-.chat-row.bot  .bubble{ background:#fff; color:var(--ink); border:1px solid var(--line); border-bottom-left-radius:5px; }
+.chat-row.user .bubble{ background:var(--blue); color:#fff; border-bottom-right-radius:6px; }
+.chat-row.bot  .bubble{ background:var(--line); color:var(--ink); border-bottom-left-radius:6px; }
 
-a{ color:var(--brand); font-weight:600; text-decoration:none; }
+a{ color:var(--blue); font-weight:600; text-decoration:none; }
 a:hover{ text-decoration:underline; }
-.muted{ color:var(--muted); font-size:14px; }
-.error{ color:#e2574c; font-size:14px; margin-top:12px; font-weight:600; }
+.muted{ color:var(--muted); font-size:15px; }
+.error{ color:#f04452; font-size:14px; margin-top:12px; font-weight:600; }
