@@ -35,12 +35,12 @@ def login():
     try:
         conn.row_factory = sqlite3.Row
 
-        # VULN-1: 사용자 입력을 SQL 문자열에 직접 연결
+        # VULN-1 패치: 아이디와 비밀번호를 SQL 문과 분리해 전달
         query = (
             "SELECT id, username, is_admin FROM users "
-            f"WHERE username = '{username}' AND password = '{password}'"
+            "WHERE username = ? AND password = ?"
         )
-        user = conn.execute(query).fetchone()
+        user = conn.execute(query, (username, password)).fetchone()
     finally:
         conn.close()
 
@@ -127,7 +127,10 @@ def mypage(user_id):
     if "user_id" not in session:
         return redirect(url_for("login"))
 
-    # VULN-3: 로그인 사용자와 URL의 user_id가 같은지 확인하지 않음
+    # VULN-3 패치: 로그인한 사용자는 본인의 마이페이지만 조회 가능
+    if session["user_id"] != user_id:
+        abort(403)
+
     user = get_user_info(user_id)
 
     if user is None:
