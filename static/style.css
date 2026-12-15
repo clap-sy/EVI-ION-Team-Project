@@ -1,0 +1,105 @@
+/* ===== EVISION demo — Toss 스타일 ===== */
+:root{
+  --bg:#f9fafb;          /* 아주 연한 회색 배경 */
+  --card:#ffffff;
+  --ink:#191f28;         /* 토스 진한 글씨 */
+  --sub:#4e5968;         /* 보조 글씨 */
+  --muted:#8b95a1;       /* 흐린 글씨 */
+  --line:#f2f4f6;        /* 구분선 */
+  --blue:#3182f6;        /* 토스 블루 */
+  --blue-d:#1b64da;
+  --blue-soft:#e8f3ff;   /* 연한 블루 */
+}
+*{ box-sizing:border-box; }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","맑은 고딕","Malgun Gothic",system-ui,sans-serif;
+  line-height:1.6; letter-spacing:-0.3px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* 상단 메뉴바 — 깔끔한 흰색 */
+nav{
+  background:#fff; padding:16px 28px; display:flex; align-items:center; gap:24px;
+  border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10;
+}
+nav a{ color:var(--sub); text-decoration:none; font-weight:600; font-size:15px; }
+nav a:hover{ color:var(--blue); }
+nav span{ color:var(--muted); margin-left:auto; font-size:14px; font-weight:500; }
+hr{ display:none; }
+
+/* 본문 컨테이너 */
+.container{ max-width:680px; margin:40px auto; padding:0 20px; }
+h1{ font-size:27px; font-weight:800; color:var(--ink); margin:0 0 26px; letter-spacing:-0.6px; }
+h2{ font-size:19px; font-weight:700; color:var(--ink); margin:32px 0 14px; letter-spacing:-0.4px; }
+
+/* 카드 */
+.card{
+  background:var(--card); border-radius:20px; padding:28px;
+  margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.03);
+}
+
+/* 폼 — 토스 입력창(연회색 배경, 테두리 없음) */
+.field{ margin-bottom:16px; }
+label{ display:block; font-size:14px; font-weight:600; color:var(--sub); margin-bottom:8px; }
+input[type=text],input[type=password],textarea{
+  width:100%; padding:15px 16px; border:none; border-radius:14px;
+  font-size:16px; font-family:inherit; background:var(--line); color:var(--ink);
+  transition:background .15s, box-shadow .15s;
+}
+input::placeholder,textarea::placeholder{ color:var(--muted); }
+input:focus,textarea:focus{
+  outline:none; background:#fff; box-shadow:0 0 0 2px var(--blue) inset;
+}
+textarea{ min-height:110px; resize:vertical; }
+button{
+  width:100%; padding:16px; border:none; border-radius:14px; background:var(--blue);
+  color:#fff; font-size:16px; font-weight:700; cursor:pointer; margin-top:4px;
+  transition:background .15s, transform .05s;
+}
+button:hover{ background:var(--blue-d); }
+button:active{ transform:scale(.99); }
+
+/* 게시판 목록 — 하나의 카드 안에 줄 구분 (토스 리스트) */
+ul{
+  list-style:none; padding:0; margin:0 0 14px;
+  background:#fff; border-radius:20px; overflow:hidden;
+  box-shadow:0 1px 4px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.03);
+}
+ul li{ border-bottom:1px solid var(--line); }
+ul li:last-child{ border-bottom:none; }
+ul li a{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:19px 24px; color:var(--ink); text-decoration:none;
+  font-size:16.5px; font-weight:600; transition:background .12s;
+}
+ul li a::after{ content:"›"; color:var(--muted); font-size:22px; font-weight:400; }
+ul li a:hover{ background:var(--bg); }
+ul li:only-child a, ul li a:not([href]){ color:var(--muted); font-weight:500; }
+
+/* 마이페이지 정보 */
+.info p{
+  display:flex; margin:0; padding:16px 0; border-bottom:1px solid var(--line);
+  font-size:16px; color:var(--ink);
+}
+.info p:last-child{ border-bottom:none; }
+.info b{ width:104px; color:var(--muted); font-weight:500; }
+
+/* 챗봇 */
+.chat-form{ display:flex; gap:10px; margin-bottom:4px; }
+.chat-form input{ flex:1; }
+.chat-form button{ width:auto; padding:15px 22px; margin-top:0; white-space:nowrap; }
+.chat-log{ display:flex; flex-direction:column; gap:10px; margin-top:20px; }
+.chat-row{ display:flex; }
+.chat-row.user{ justify-content:flex-end; }
+.chat-row.bot{ justify-content:flex-start; }
+.bubble{
+  max-width:76%; padding:13px 17px; border-radius:20px; font-size:15.5px; line-height:1.5;
+}
+.chat-row.user .bubble{ background:var(--blue); color:#fff; border-bottom-right-radius:6px; }
+.chat-row.bot  .bubble{ background:var(--line); color:var(--ink); border-bottom-left-radius:6px; }
+
+a{ color:var(--blue); font-weight:600; text-decoration:none; }
+a:hover{ text-decoration:underline; }
+.muted{ color:var(--muted); font-size:15px; }
+.error{ color:#f04452; font-size:14px; margin-top:12px; font-weight:600; }

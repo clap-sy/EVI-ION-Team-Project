@@ -3,20 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <title>AI 상담 챗봇</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
 </head>
 <body>
   {% include "nav.html" %}
-  <h1>AI 상담 챗봇</h1>
-
-  <form method="post" action="/chat">
-    <input type="text" name="message" size="60" placeholder="질문을 입력하세요">
-    <button type="submit">보내기</button>
-  </form>
-
-  {% if message %}
-  <p><b>나:</b> {{ message }}</p>
-  {# VULN-7: 챗봇 응답을 이스케이프 없이 출력 → 응답 속 HTML/JS 실행 #}
-  <p><b>챗봇:</b> {{ reply | safe }}</p>
-  {% endif %}
+  <div class="container">
+    <h1>AI 상담 챗봇</h1>
+    <div class="card">
+      <form class="chat-form" method="post" action="/chat">
+        <input type="text" name="message" placeholder="질문을 입력하세요" />
+        <button type="submit">보내기</button>
+      </form>
+      {% if message %}
+      <div class="chat-log">
+        <div class="chat-row user"><span class="bubble">{{ message }}</span></div>
+        {# VULN-7: 챗봇 응답을 이스케이프 없이 출력 #}
+        <div class="chat-row bot"><span class="bubble">{{ reply | safe }}</span></div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
 </body>
 </html>
