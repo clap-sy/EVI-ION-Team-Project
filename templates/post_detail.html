@@ -3,14 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <title>게시글 보기</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
   </head>
   <body>
     {% include "nav.html" %}
-    <h1>{{ post["title"] }}</h1>
+    <div class="container">
+      <h1>{{ post["title"] }}</h1>
 
-    {# VULN-2: 학습용으로 게시글 내용을 이스케이프 없이 출력 #}
-    <div>{{ post["content"] | safe }}</div>
+      <div class="card">
+        {# VULN-2 패치: 자동 이스케이프로 게시글 본문을 텍스트로 표시 #}
+        <div>{{ post["content"] }}</div>
+      </div>
 
-    <a href="{{ url_for('board') }}">게시판으로 돌아가기</a>
+      <a href="{{ url_for('board') }}">← 게시판으로 돌아가기</a>
+    </div>
   </body>
 </html>

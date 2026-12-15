@@ -3,14 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <title>마이페이지</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
   </head>
   <body>
     {% include "nav.html" %}
+    <div class="container">
+      <h1>{{ user["username"] }}님의 마이페이지</h1>
 
-    <h1>{{ user["username"] }}님의 마이페이지</h1>
-
-    <p>사용자 ID: {{ user["id"] }}</p>
-    <p>이메일: {{ user["email"] }}</p>
-    <p>전화번호: {{ user["phone"] }}</p>
+      <div class="card info">
+        <p><b>사용자 ID</b> {{ user["id"] }}</p>
+        <p><b>이메일</b> {{ user["email"] }}</p>
+        <p><b>전화번호</b> {{ user["phone"] }}</p>
+      </div>
+    </div>
   </body>
 </html>
